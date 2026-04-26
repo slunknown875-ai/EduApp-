@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EduApp - Professional</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    
+    <link rel="manifest" href="manifest.json">
+
+
+
+    <style>
+        :root {
+            --primary: #4A90E2;       
+            --secondary: #F4F7F6;     
+            --text-dark: #2C3E50;     
+            --text-light: #7F8C8D;    
+            --white: #FFFFFF;
+            --shadow: 0 8px 20px rgba(0,0,0,0.05);
+            --input-bg: #FFFFFF;
+        }
+
+        body.dark-mode {
+            --primary: #4A90E2;       
+            --secondary: #121212;     
+            --text-dark: #F4F7F6;     
+            --text-light: #AAAAAA;    
+            --white: #1E1E1E;         
+            --shadow: 0 8px 20px rgba(0,0,0,0.5);
+            --input-bg: #2C2C2C;
+        }
+
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
+        
+        body { background-color: var(--secondary); color: var(--text-dark); display: flex; justify-content: center; transition: 0.3s; }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--secondary);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto; /* Scroll enabled */
+            transition: 0.3s;
+        }
+
+        .app-container.has-nav { padding-bottom: 80px; }
+
+        .screen { display: none; padding: 25px; animation: fadeIn 0.4s ease; }
+        .active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header { text-align: center; margin-bottom: 30px; margin-top: 10px; }
+        .header h1, .header h2 { font-weight: 600; color: var(--text-dark); }
+        .header p { color: var(--text-light); font-size: 14px; margin-top: 5px; }
+
+        .logo {
+            width: 80px; height: 80px;
+            background: var(--primary);
+            border-radius: 20px;
+            display: flex; justify-content: center; align-items: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 10px 25px rgba(74, 144, 226, 0.3);
+            color: white; font-size: 40px;
+        }
+
+        .input-group { position: relative; margin-bottom: 15px; }
+        .input-group i {
+            position: absolute; left: 15px; top: 50%;
+            transform: translateY(-50%); color: var(--text-light);
+        }
+        input[type="text"], input[type="number"], textarea {
+            width: 100%; padding: 15px 15px 15px 45px;
+            border: 1px solid #E1E8EE; border-radius: 12px;
+            font-size: 14px; outline: none; transition: 0.3s;
+            background-color: var(--input-bg);
+            color: var(--text-dark);
+        }
+        textarea { height: 120px; resize: none; padding-top: 15px; }
+        body.dark-mode input, body.dark-mode textarea { border: 1px solid #333; }
+        input:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(74,144,226,0.1); }
+
+        .btn-main {
+            width: 100%; padding: 15px; background: var(--primary);
+            color: #FFFFFF; border: none; border-radius: 12px;
+            font-weight: 600; font-size: 16px; cursor: pointer;
+            transition: 0.3s; display: flex; justify-content: center; gap: 10px; align-items: center;
+            box-shadow: 0 4px 15px rgba(74,144,226,0.2);
+        }
+        .btn-main:active { transform: scale(0.98); }
+
+        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        
+        .grade-card {
+            background: var(--white); padding: 20px 10px;
+            border-radius: 16px; text-align: center;
+            box-shadow: var(--shadow); cursor: pointer; transition: 0.3s;
+        }
+        .grade-card:active { transform: scale(0.95); }
+        .grade-card i { font-size: 30px; color: var(--primary); margin-bottom: 10px; }
+        .grade-card h3 { font-size: 16px; color: var(--text-dark); }
+
+        .top-bar { display: flex; align-items: center; margin-bottom: 25px; }
+        .back-btn {
+            background: var(--white); border: none;
+            width: 40px; height: 40px; border-radius: 50%;
+            box-shadow: var(--shadow); cursor: pointer;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 16px; color: var(--text-dark);
+        }
+        .top-bar h2 { margin-left: 15px; font-size: 18px; font-weight: 600; color: var(--text-dark); }
+
+        .subject-card {
+            display: flex; align-items: center;
+            background: var(--white); padding: 15px;
+            border-radius: 15px; margin-bottom: 12px;
+            box-shadow: var(--shadow); cursor: pointer; transition: 0.3s;
+        }
+        .subject-card:active { transform: scale(0.98); }
+        .sub-icon {
+            width: 45px; height: 45px; border-radius: 12px;
+            background: #eef5ff; color: var(--primary);
+            display: flex; justify-content: center; align-items: center;
+            font-size: 20px; margin-right: 15px; flex-shrink: 0;
+        }
+        .sub-info h4 { margin: 0; font-size: 15px; color: var(--text-dark); line-height: 1.4;}
+        .sub-info p { margin: 0; font-size: 12px; color: var(--text-light); }
+
+        .options-list { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+        .option-list-card {
+            background: var(--white); padding: 15px 20px;
+            border-radius: 16px; box-shadow: var(--shadow); cursor: pointer; transition: 0.3s;
+            display: flex; align-items: center; gap: 15px;
+        }
+        .option-list-card:active { transform: scale(0.98); }
+        .option-list-card .opt-icon {
+            width: 50px; height: 50px; border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 22px; flex-shrink: 0;
+        }
+        .option-list-card .opt-text { flex-grow: 1; text-align: left; }
+        .option-list-card h3 { font-size: 15px; color: var(--text-dark); margin-bottom: 2px; font-weight: 600; }
+        .option-list-card p { font-size: 12px; color: var(--text-light); margin: 0; }
+        .option-list-card .fa-chevron-right { color: #ccc; font-size: 14px; }
+
+        .setting-item { display: flex; justify-content: space-between; align-items: center; background: var(--white); padding: 15px 20px; border-radius: 12px; margin-bottom: 10px; box-shadow: var(--shadow); color: var(--text-dark); }
+
+        .bottom-nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background: var(--white);
+            display: none; 
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px 10px;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            z-index: 1000;
+        }
+        .bottom-nav-bar.active-nav { display: flex; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-light); cursor: pointer; font-size: 12px; font-weight: 500; transition: 0.3s; }
+        .nav-item i { font-size: 20px; margin-bottom: 5px; }
+        .nav-item:hover, .nav-item:active { color: var(--primary); }
+
+        .stars-container { display: flex; justify-content: center; gap: 15px; margin: 30px 0; }
+        .star-icon { font-size: 40px; color: #dcdde1; cursor: pointer; transition: 0.2s; }
+        .star-icon.active-star { color: #f1c40f; transform: scale(1.1); }
+
+        .quiz-wrapper { padding: 10px 0 30px 0; }
+        .quiz-header-card {
+            background: var(--white); padding: 25px 20px; border-radius: 12px;
+            border-top: 8px solid var(--primary); box-shadow: var(--shadow); margin-bottom: 20px;
+        }
+        .quiz-header-card h2 { font-size: 20px; margin-bottom: 5px; color: var(--text-dark); }
+        .quiz-header-card p { font-size: 13px; color: var(--text-light); }
+
+        .question-card {
+            background: var(--white); padding: 20px; border-radius: 12px;
+            box-shadow: var(--shadow); margin-bottom: 20px; transition: 0.3s;
+        }
+        .q-text { font-weight: 500; color: var(--text-dark); font-size: 15px; margin-bottom: 15px; line-height: 1.5; }
+
+        .options-group { display: flex; flex-direction: column; gap: 8px; }
+        .radio-label {
+            display: flex; align-items: center; padding: 12px 15px;
+            border: 1px solid #E1E8EE; border-radius: 8px; cursor: pointer;
+            transition: 0.3s; font-size: 14px; color: var(--text-dark);
+        }
+        body.dark-mode .radio-label { border-color: #333; }
+        .radio-label:hover { background: rgba(74, 144, 226, 0.05); border-color: var(--primary); }
+        .radio-label input[type="radio"] {
+            appearance: none; width: 20px; height: 20px; border: 2px solid #ccc;
+            border-radius: 50%; margin-right: 15px; display: grid; place-content: center;
+        }
+        .radio-label input[type="radio"]::before {
+            content: ""; width: 10px; height: 10px; border-radius: 50%;
+            transform: scale(0); transition: 0.2s transform ease-in-out; background-color: var(--primary);
+        }
+        .radio-label input[type="radio"]:checked { border-color: var(--primary); }
+        .radio-label input[type="radio"]:checked::before { transform: scale(1); }
+        .radio-label:has(input:checked) { background: rgba(74, 144, 226, 0.08); border-color: var(--primary); }
+
+        .result-header { text-align: center; padding: 30px 20px; background: var(--white); border-radius: 16px; box-shadow: var(--shadow); margin-bottom: 25px; }
+        .score-circle-wrapper { position: relative; width: 140px; height: 140px; margin: 0 auto 15px; }
+        .score-circle {
+            width: 100%; height: 100%; border-radius: 50%;
+            border: 8px solid var(--primary); display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+        .score-circle h1 { font-size: 36px; color: var(--primary); margin: 0; line-height: 1; }
+        .score-circle span { font-size: 14px; color: var(--text-light); }
+
+        .review-section h3 { font-size: 16px; color: var(--text-dark); margin-bottom: 15px; }
+        .wrong-ans-card {
+            background: var(--white); padding: 15px; border-radius: 12px;
+            border-left: 5px solid #e74c3c; box-shadow: var(--shadow); margin-bottom: 15px;
+        }
+        .wrong-ans-card .q-title { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 10px; line-height: 1.5; }
+        .user-ans { color: #e74c3c; font-size: 13px; margin-bottom: 5px; }
+        .correct-ans { color: #2ecc71; font-size: 13px; font-weight: 500; }
+        .perfect-score { text-align: center; padding: 20px; color: #2ecc71; font-size: 16px; font-weight: 600; background: rgba(46, 204, 113, 0.1); border-radius: 12px; }
+
+        .result-excellent { color: #2ecc71; }
+        .result-average { color: #f39c12; }
+        .result-low { color: #e74c3c; }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <div id="profile-screen" class="screen active">
+        <div class="header">
+            <div class="logo"><i class="fa-solid fa-user-graduate"></i></div>
+            <h1>EduApp</h1>
+            <p>ඔබගේ විස්තර ඇතුලත් කර ආරම්භ කරන්න</p>
+        </div>
+        
+        <div class="input-group">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="user-name-input" placeholder="ඔබගේ නම">
+        </div>
+        <div class="input-group">
+            <i class="fa-solid fa-calendar-days"></i>
+            <input type="number" id="user-age-input" placeholder="ඔබගේ වයස (අවුරුදු)">
+        </div>
+        
+        <button class="btn-main" onclick="saveProfile()">
+            Continue <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <div id="home-screen" class="screen">
+        <div class="header" style="text-align: left; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2 id="greeting-text">Hello, Student! 👋</h2>
+                <p>ඔබගේ ශ්‍රේණිය තෝරන්න</p>
+            </div>
+            <img src="https://ui-avatars.com/api/?name=User&background=4A90E2&color=fff" style="width: 45px; border-radius: 50%;">
+        </div>
+        <div class="grid-container" id="grades-container"></div>
+    </div>
+
+    <div id="subject-screen" class="screen">
+        <div class="top-bar">
+            <button class="back-btn" onclick="showScreen('home-screen')"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2 id="grade-title">Subjects</h2>
+        </div>
+        <div id="subjects-container"></div>
+    </div>
+
+    <div id="grade9-math-screen" class="screen">
+        <div class="top-bar">
+            <button class="back-btn" onclick="showScreen('subject-screen')"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2>Mathematics - Grade 9</h2>
+        </div>
+        
+        <div class="options-list">
+            <div class="option-list-card" onclick="showScreen('grade9-exercises-screen')">
+                <div class="opt-icon" style="color: #e74c3c; background: #e74c3c20;"><i class="fa-solid fa-clipboard-list"></i></div>
+                <div class="opt-text">
+                    <h3>අභ්‍යාස</h3>
+                    <p>Exercises</p>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            <div class="option-list-card" onclick="alert('පාඩම් සටහන් විවෘත වේ...')">
+                <div class="opt-icon" style="color: #2ecc71; background: #2ecc7120;"><i class="fa-solid fa-book-open"></i></div>
+                <div class="opt-text">
+                    <h3>පාඩම් සටහන්</h3>
+                    <p>Lessons notes</p>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            <div class="option-list-card" onclick="alert('පසුගිය විභාග ප්‍රශ්නපත්‍ර විවෘත වේ...')">
+                <div class="opt-icon" style="color: #9b59b6; background: #9b59b620;"><i class="fa-solid fa-file-signature"></i></div>
+                <div class="opt-text">
+                    <h3>පසුගිය විභාග ප්‍රශ්නපත්‍ර</h3>
+                    <p>Exam papers</p>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+            <div class="option-list-card" onclick="alert('වීඩියෝ පාඩම් විවෘත වේ...')">
+                <div class="opt-icon" style="color: #3498db; background: #3498db20;"><i class="fa-solid fa-circle-play"></i></div>
+                <div class="opt-text">
+                    <h3>වීඩියෝ පාඩම්</h3>
+                    <p>Video lessons</p>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+        </div>
+    </div>
+
+    <div id="grade9-exercises-screen" class="screen">
+        <div class="top-bar">
+            <button class="back-btn" onclick="showScreen('grade9-math-screen')"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2>අභ්‍යාස - 9 වසර</h2>
+        </div>
+        <div id="exercises-list-container" style="padding-bottom: 20px;"></div>
+    </div>
+
+    <div id="quiz-run-screen" class="screen">
+        <div class="top-bar">
+            <button class="back-btn" onclick="showScreen('grade9-exercises-screen')"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2>බහුවරණ ප්‍රශ්න</h2>
+        </div>
+        
+        <div class="quiz-wrapper">
+            <div class="quiz-header-card">
+                <h2 id="quiz-main-title">සංඛ්‍යා රටා</h2>
+                <p>සියලුම ප්‍රශ්න (25) සඳහා පිළිතුරු සපයන්න.</p>
+            </div>
+            
+            <form id="quiz-form">
+                <div id="quiz-questions-container">
+                    </div>
+                <button type="button" class="btn-main" onclick="submitQuiz()" style="margin-top: 10px;">
+                    Submit Answers <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="quiz-result-screen" class="screen">
+        <div class="result-header">
+            <h2>ප්‍රතිඵලය</h2>
+            <div class="score-circle-wrapper">
+                <div class="score-circle">
+                    <h1 id="final-score-text">0</h1>
+                    <span>Out of 100</span>
+                </div>
+            </div>
+            <p id="result-comment" style="font-weight: 600;"></p>
+        </div>
+
+        <div class="review-section">
+            <div id="wrong-answers-container"></div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn-main" onclick="retryQuiz()" style="background: #95a5a6;">
+                    නැවත උත්සාහ කරන්න <i class="fa-solid fa-rotate-right"></i>
+                </button>
+                <button class="btn-main" onclick="showScreen('grade9-exercises-screen')">
+                    Done <i class="fa-solid fa-check"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-screen" class="screen">
+        <div class="top-bar">
+            <button class="back-btn" onclick="showScreen('home-screen')"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2>Settings</h2>
+        </div>
+        <div class="setting-item">
+            <div><i class="fa-solid fa-moon"></i> Dark Mode</div>
+            <input type="checkbox" id="dark-mode-toggle" style="width: 20px; height: 20px;" onchange="toggleDarkMode()">
+        </div>
+        <div class="setting-item">
+            <div><i class="fa-solid fa-bell"></i> Notifications</div>
+            <input type="checkbox" style="width: 20px; height: 20px;" checked>
+        </div>
+        <div class="setting-item" onclick="showScreen('profile-screen')" style="color: #e74c3c; cursor: pointer;">
+            <div><i class="fa-solid fa-right-from-bracket"></i> Reset App</div>
+        </div>
+    </div>
+
+    <div id="contact-screen" class="screen">
+        <div class="top-bar">
+            <button class="back-btn" onclick="showScreen('home-screen')"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2>Contact Us</h2>
+        </div>
+        <form id="contactForm" action="https://formspree.io/f/xkgkpqgb" method="POST">
+            <div class="header">
+                <p>ඔබට ඇති ගැටලුව හෝ අදහස් පහතින් එවන්න.</p>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-heading"></i>
+                <input type="text" name="subject" placeholder="මාතෘකාව" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <textarea name="message" placeholder="ඔබේ පණිවිඩය මෙහි ලියන්න..." required></textarea>
+            </div>
+            <button type="submit" class="btn-main">
+                Send Message <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+
+    <div id="review-screen" class="screen">
+        <div class="top-bar">
+            <button class="back-btn" onclick="showScreen('home-screen')"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2>Review App</h2>
+        </div>
+        <form id="reviewForm" action="https://formspree.io/f/xkgkpqgb" method="POST">
+            <div class="header" style="margin-top: 40px;">
+                <h2>ඔබගේ අදහස දක්වන්න</h2>
+                <p>EduApp පිළිබඳ ඔබගේ අත්දැකීම කෙසේද?</p>
+            </div>
+            <input type="hidden" name="rating" id="ratingInput" value="0">
+            <div class="stars-container">
+                <i class="fa-solid fa-star star-icon" data-value="1" onclick="setRating(1)"></i>
+                <i class="fa-solid fa-star star-icon" data-value="2" onclick="setRating(2)"></i>
+                <i class="fa-solid fa-star star-icon" data-value="3" onclick="setRating(3)"></i>
+                <i class="fa-solid fa-star star-icon" data-value="4" onclick="setRating(4)"></i>
+                <i class="fa-solid fa-star star-icon" data-value="5" onclick="setRating(5)"></i>
+            </div>
+            <button type="submit" class="btn-main">
+                Submit Review <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+
+    <div id="bottom-nav" class="bottom-nav-bar">
+        <div class="nav-item" onclick="showScreen('home-screen')">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('settings-screen')">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('contact-screen')">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Contact Us</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('review-screen')">
+            <i class="fa-solid fa-star"></i>
+            <span>Review</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- Screen Switching Logic ---
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+
+        // Fix: Scroll to top of app-container with a small delay for correct rendering
+        const appContainer = document.querySelector('.app-container');
+        setTimeout(() => {
+            appContainer.scrollTop = 0;
+        }, 50);
+
+        const navBar = document.getElementById('bottom-nav');
+        const appBox = document.querySelector('.app-container');
+        
+        if (screenId === 'profile-screen' || screenId === 'quiz-run-screen' || screenId === 'quiz-result-screen') {
+            navBar.classList.remove('active-nav');
+            appBox.classList.remove('has-nav');
+        } else {
+            navBar.classList.add('active-nav');
+            appBox.classList.add('has-nav');
+        }
+    }
+
+    // --- Retry Logic ---
+    function retryQuiz() {
+        const topic = document.getElementById('quiz-main-title').innerText;
+        loadQuiz(topic);
+    }
+
+    // --- Profile Save ---
+    function saveProfile() {
+        const userName = document.getElementById('user-name-input').value.trim();
+        const userAge = document.getElementById('user-age-input').value.trim();
+        const greetingText = document.getElementById('greeting-text');
+        
+        if (userName === "" || userAge === "") {
+            alert("කරුණාකර ඉදිරියට යාමට ඔබගේ නම සහ වයස ඇතුලත් කරන්න.");
+            return;
+        }
+        greetingText.innerText = `Hello, ${userName}! 👋`;
+        showScreen('home-screen');
+    }
+
+    // --- Dark Mode ---
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark-mode', document.getElementById('dark-mode-toggle').checked);
+    }
+
+    // --- Form Submission Handler ---
+    async function handleFormSubmit(event) {
+        event.preventDefault();
+        const form = event.target;
+        const formData = new FormData(form);
+        
+        try {
+            const response = await fetch(form.action, {
+                method: form.method,
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+                alert("ස්තූතියි! ඔබගේ තොරතුරු සාර්ථකව අප වෙත ලැබුණා.");
+                form.reset();
+                if(form.id === 'reviewForm') {
+                    document.querySelectorAll('.star-icon').forEach(s => s.classList.remove('active-star'));
+                }
+                showScreen('home-screen');
+            } else {
+                alert("අපොයි! යම් දෝෂයක් සිදුවුණා. කරුණාකර නැවත උත්සාහ කරන්න.");
+            }
+        } catch (error) {
+            alert("අන්තර්ජාල සම්බන්ධතාවයේ දෝෂයක්.");
+        }
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', handleFormSubmit);
+    document.getElementById('reviewForm').addEventListener('submit', handleFormSubmit);
+
+    // --- Review Stars Logic ---
+    function setRating(rating) {
+        document.getElementById('ratingInput').value = rating;
+        const stars = document.querySelectorAll('.star-icon');
+        stars.forEach((star, index) => {
+            star.classList.toggle('active-star', index < rating);
+        });
+    }
+
+    // --- Grades & Subjects Generation ---
+    const grades = [
+        { level: 6, icon: 'fa-book' },
+        { level: 7, icon: 'fa-book-open' },
+        { level: 8, icon: 'fa-pencil-ruler' },
+        { level: 9, icon: 'fa-microscope' },
+        { level: 10, icon: 'fa-laptop-code' },
+        { level: 11, icon: 'fa-graduation-cap' }
+    ];
+    
+    const gradeContainer = document.getElementById('grades-container');
+    grades.forEach(g => {
+        const div = document.createElement('div');
+        div.className = 'grade-card';
+        div.innerHTML = `<i class="fa-solid ${g.icon}"></i><h3>Grade ${g.level}</h3>`;
+        div.onclick = () => openGrade(g.level);
+        gradeContainer.appendChild(div);
+    });
+
+    const subjects = [
+        { name: 'Mathematics', nameSi: 'ගණිතය', icon: 'fa-calculator', color: '#e74c3c' },
+        { name: 'Science', nameSi: 'විද්‍යාව', icon: 'fa-flask', color: '#2ecc71' },
+        { name: 'ICT', nameSi: 'තොරතුරු තාක්ෂණය', icon: 'fa-laptop', color: '#3498db' },
+        { name: 'History', nameSi: 'ඉතිහාසය', icon: 'fa-landmark', color: '#f1c40f' },
+        { name: 'Sinhala', nameSi: 'සිංහල', icon: 'fa-language', color: '#9b59b6' },
+        { name: 'English', nameSi: 'ඉංග්‍රීසි', icon: 'fa-book-open-reader', color: '#e67e22' }
+    ];
+
+    function openGrade(gradeLevel) {
+        document.getElementById('grade-title').innerText = `Grade ${gradeLevel} Subjects`;
+        const subContainer = document.getElementById('subjects-container');
+        subContainer.innerHTML = '';
+        subjects.forEach(sub => {
+            let clickAction = "alert('මෙම විෂය තවම සකසමින් පවතී.')";
+            if(gradeLevel === 9 && sub.name === 'Mathematics') {
+                clickAction = "showScreen('grade9-math-screen')";
+            }
+
+            subContainer.innerHTML += `
+                <div class="subject-card" onclick="${clickAction}">
+                    <div class="sub-icon" style="color: ${sub.color}; background: ${sub.color}20;"><i class="fa-solid ${sub.icon}"></i></div>
+                    <div class="sub-info"><h4>${sub.name}</h4><p>${sub.nameSi}</p></div>
+                    <i class="fa-solid fa-chevron-right" style="margin-left: auto; color: #ccc;"></i>
+                </div>`;
+        });
+        showScreen('subject-screen');
+    }
+
+    const math9Topics = ["සංඛ්‍යා රටා", "ද්විමය සංඛ්‍යා", "භාග", "ප්‍රතිශත", "වීජීය ප්‍රකාශන", "වීජීය ප්‍රකාශන වල සාධක", "ප්‍රත්‍යක්ෂ", "සරල රේඛා හා සමාන්තර රේඛා ආශ්‍රිත කෝණ", "ද්‍රව මිනුම්", "අනුලෝම සමානුපාත"];
+    const exercisesContainer = document.getElementById('exercises-list-container');
+    math9Topics.forEach((topic, index) => {
+        const num = (index + 1).toString().padStart(2, '0');
+        let clickAction = (index === 0) ? `loadQuiz('${topic}')` : `alert('${topic} අභ්‍යාසය තවම සකසමින් පවතී.')`;
+        exercisesContainer.innerHTML += `
+            <div class="subject-card" onclick="${clickAction}">
+                <div class="sub-icon" style="color: var(--primary); background: rgba(74, 144, 226, 0.1); font-size: 16px; font-weight: 600;">${num}</div>
+                <div class="sub-info"><h4>${topic}</h4></div>
+                <i class="fa-solid fa-chevron-right" style="margin-left: auto; color: #ccc;"></i>
+            </div>
+        `;
+    });
+
+    // --- Quiz Data ---
+    const sankyaRataQuiz = [
+        { q: "1. 2, 4, 6, 8, ... යන සංඛ්‍යා අනුක්‍රමයේ මීළඟ පදය කුමක්ද?", opts: ["10", "12", "14", "16"], ans: "10" },
+        { q: "2. 5, 8, 11, 14, 17, ... යන සංඛ්‍යා රටාවේ පොදු අන්තරය කීයද?", opts: ["2", "3", "4", "5"], ans: "3" },
+        { q: "3. 17, 12, 7, 2, ... යන අනුක්‍රමයේ පොදු අන්තරය කුමක්ද?", opts: ["5", "-5", "3", "-3"], ans: "-5" },
+        { q: "4. පළමුවන පදය 4 ද පොදු අන්තරය 3 ද වන අනුක්‍රමයේ මුල් පද 3 කුමක්ද?", opts: ["4, 8, 12", "3, 7, 11", "4, 7, 10", "4, 6, 8"], ans: "4, 7, 10" },
+        { q: "5. පළමුවන පදය 7 ද පොදු අන්තරය -4 ද වන අනුක්‍රමයේ දෙවන පදය කුමක්ද?", opts: ["11", "3", "-1", "4"], ans: "3" },
+        { q: "6. අනුක්‍රමයක n වන පදය හඳුන්වන්නේ කවර නමකින්ද?", opts: ["මුල් පදය", "පොදු අන්තරය", "සාධාරණ පදය", "නියතය"], ans: "සාධාරණ පදය" },
+        { q: "7. සාධාරණ පදය T_n = 2n + 3 වන සංඛ්‍යා රටාවේ පළමු පදය කීයද?", opts: ["2", "3", "5", "7"], ans: "5" },
+        { q: "8. සාධාරණ පදය T_n = 56 - 4n වන සංඛ්‍යා රටාවේ දෙවන පදය කීයද?", opts: ["52", "48", "44", "60"], ans: "48" },
+        { q: "9. සාධාරණ පදය T_n = 2n + 3 වන සංඛ්‍යා රටාවේ 20 වන පදය කීයද?", opts: ["40", "43", "46", "23"], ans: "43" },
+        { q: "10. සාධාරණ පදය T_n = 56 - 4n වන සංඛ්‍යා රටාවේ 12 වන පදය කීයද?", opts: ["12", "44", "8", "-8"], ans: "8" },
+        { q: "11. සාධාරණ පදය T_n = 2n + 3 වන රටාවේ 123 වන්නේ කී වැනි පදයද?", opts: ["60", "61", "120", "50"], ans: "60" },
+        { q: "12. සාධාරණ පදය T_n = 56 - 4n වන සංඛ්‍යා රටාවේ 0 වන්නේ කී වැනි පදයද?", opts: ["12", "14", "16", "0 යනු පදයක් නොවේ"], ans: "14" },
+        { q: "13. n වන පදය 7n + 1 වූ සංඛ්‍යා රටාවේ 5 වන පදය කීයද?", opts: ["35", "36", "42", "71"], ans: "36" },
+        { q: "14. සාධාරණ පදය T_n = 50 - 7n වන රටාවේ මුල් පද තුන කුමක්ද?", opts: ["50, 43, 36", "43, 36, 29", "57, 64, 71", "43, 35, 27"], ans: "43, 36, 29" },
+        { q: "15. 5, 11, 17, 23, ... සංඛ්‍යා රටාවේ පොදු අන්තරය කීයද?", opts: ["5", "6", "11", "17"], ans: "6" },
+        { q: "16. 5, 11, 17, 23, ... යන අනුක්‍රමයේ සාධාරණ පදය (T_n) සඳහා සූත්‍රය කුමක්ද?", opts: ["T_n = 5n", "T_n = 6n - 1", "T_n = 5n + 1", "T_n = 6n + 1"], ans: "T_n = 6n - 1" },
+        { q: "17. 15, 19, 23, 27, ... අනුක්‍රමයේ සාධාරණ පදය (T_n) කුමක්ද?", opts: ["T_n = 4n + 11", "T_n = 4n + 15", "T_n = 15n + 4", "T_n = 3n + 12"], ans: "T_n = 4n + 11" },
+        { q: "18. 15, 19, 23, 27, ... අනුක්‍රමයේ 100 වන පදය කීයද?", opts: ["400", "411", "415", "389"], ans: "411" },
+        { q: "19. 10, 7, 4, 1, ... යන අනුක්‍රමයේ සාධාරණ පදය කුමක්ද?", opts: ["T_n = 13 - 3n", "T_n = 10 - 3n", "T_n = 3n + 7", "T_n = -3n + 10"], ans: "T_n = 13 - 3n" },
+        { q: "20. 50, 45, 40, 35, ... සංඛ්‍යා රටාවේ සාධාරණ පදය කුමක් විය හැකිද?", opts: ["T_n = 5n + 45", "T_n = 55 - 5n", "T_n = 50 - 5n", "T_n = 45 - 5n"], ans: "T_n = 55 - 5n" },
+        { q: "21. දුර දිවීම පුහුණු වන ක්‍රීඩකයෙකු පළමු දිනයේ 500m ද, දෙවන දිනයේ 600m ද, තුන්වන දිනයේ 700m ද ලෙස දිවීමේ රටාවක් පවත්වා ගනී. මෙම අනුක්‍රමයේ සාධාරණ පදය කුමක්ද?", opts: ["T_n = 100n + 400", "T_n = 100n + 500", "T_n = 500n + 100", "T_n = 100n"], ans: "T_n = 100n + 400" },
+        { q: "22. ඉහත සඳහන් කළ ක්‍රීඩකයා 20 වන දිනයේදී කොපමණ දුරක් දුවනු ඇත්ද?", opts: ["2000m", "2400m", "2500m", "1500m"], ans: "2400m" },
+        { q: "23. යම් නාට්‍ය සංදර්ශනයක පළමු පේළියේ ආසන 9ක් ද, දෙවන පේළියේ 12ක් ද, තුන්වන පේළියේ 15ක් ද ඇත. මෙහි පොදු අන්තරය කීයද?", opts: ["2", "3", "4", "9"], ans: "3" },
+        { q: "24. සාධාරණ පදය T_n = 3n - 5 වූ අනුක්‍රමයේ 20 වන පදය කුමක්ද?", opts: ["60", "55", "65", "-5"], ans: "55" },
+        { q: "25. 42, 36, 30, 24, ... සංඛ්‍යා රටාවේ සාධාරණ පදය කුමක්ද?", opts: ["6(8 - n)", "42 - 6n", "6(7 - n)", "36 - 6n"], ans: "6(8 - n)" }
+    ];
+
+    let currentQuizState = [];
+    function shuffleArray(array) {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex !== 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    }
+
+    function loadQuiz(topicTitle) {
+        document.getElementById('quiz-main-title').innerText = topicTitle;
+        const container = document.getElementById('quiz-questions-container');
+        container.innerHTML = '';
+        currentQuizState = [];
+
+        sankyaRataQuiz.forEach((item, index) => {
+            let shuffledOptions = shuffleArray([...item.opts]);
+            currentQuizState.push({ ...item, presentedOptions: shuffledOptions });
+            let optionsHtml = shuffledOptions.map((opt) => `
+                <label class="radio-label">
+                    <input type="radio" name="q${index}" value="${opt}">
+                    ${opt}
+                </label>
+            `).join('');
+            container.innerHTML += `
+                <div class="question-card">
+                    <p class="q-text">${item.q}</p>
+                    <div class="options-group">${optionsHtml}</div>
+                </div>
+            `;
+        });
+        document.getElementById('quiz-form').reset();
+        showScreen('quiz-run-screen');
+    }
+
+    async function submitQuiz() {
+        let score = 0;
+        let answeredCount = 0;
+        let wrongFeedbackHtml = '';
+        currentQuizState.forEach((item, index) => {
+            const selectedOption = document.querySelector(`input[name="q${index}"]:checked`);
+            if (selectedOption) {
+                answeredCount++;
+                if (selectedOption.value === item.ans) {
+                    score += 4;
+                } else {
+                    wrongFeedbackHtml += `
+                        <div class="wrong-ans-card">
+                            <p class="q-title">${item.q}</p>
+                            <p class="user-ans"><i class="fa-solid fa-xmark"></i> ඔබේ පිළිතුර: ${selectedOption.value}</p>
+                            <p class="correct-ans"><i class="fa-solid fa-check"></i> නිවැරදි පිළිතුර: ${item.ans}</p>
+                        </div>
+                    `;
+                }
+            }
+        });
+
+        if (answeredCount < currentQuizState.length) {
+            alert(`කරුණාකර සියලුම ප්‍රශ්න සඳහා පිළිතුරු සපයන්න.`);
+            return;
+        }
+
+        const scoreDisplay = document.getElementById('final-score-text');
+        const commentBox = document.getElementById('result-comment');
+        scoreDisplay.innerText = score;
+        
+        if (score === 100) {
+            scoreDisplay.className = "result-excellent";
+            commentBox.innerText = "විශිෂ්ටයි! ඔබ දක්ෂයි.";
+            commentBox.className = "result-excellent";
+            document.getElementById('wrong-answers-container').innerHTML = `<div class="perfect-score"><i class="fa-solid fa-award"></i> විශිෂ්ටයි!</div>`;
+        } else if (score >= 50) {
+            scoreDisplay.className = "result-average";
+            commentBox.innerText = "සාමාන්‍යයි. තව උත්සාහ කරන්න.";
+            commentBox.className = "result-average";
+            document.getElementById('wrong-answers-container').innerHTML = `<h3 style="margin-bottom:15px;">වැරදුණු ප්‍රශ්න:</h3>` + wrongFeedbackHtml;
+        } else {
+            scoreDisplay.className = "result-low";
+            commentBox.innerText = "අඩු ලකුණු මට්ටමක්.";
+            commentBox.className = "result-low";
+            document.getElementById('wrong-answers-container').innerHTML = `<h3 style="margin-bottom:15px;">වැරදුණු ප්‍රශ්න:</h3>` + wrongFeedbackHtml;
+        }
+
+        const payload = {
+            "name": document.getElementById('user-name-input').value,
+            "age": document.getElementById('user-age-input').value,
+            "score": score,
+            "status": commentBox.innerText
+        };
+        try {
+            await fetch('https://formspree.io/f/xkgkpqgb', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+        } catch (e) {
+            console.error("Error sending quiz data");
+        }
+        showScreen('quiz-result-screen');
+    }
+</script>
+
+      <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+      .then(() => console.log('Service Worker Registered!'))
+      .catch(err => console.log('Service Worker Failed', err));
+  }
+</script>
+
+</body>
+</html>
